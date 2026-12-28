@@ -26,7 +26,7 @@ func _initialize() -> void:
 				_fail("REQ-01 144-pair mismatch at t=%d b=%d -> %s" % [t, b, str(r)])
 				return
 	score += 30
-	print("[PASS] REQ-01 (30/30): Same-tick switch, post-exit lock, and 144 (tick, budget) combinations")
+	print("[PASS] REQ-01 [30/30 rubric pts]: 2/2 core routing + 144/144 (tick, budget) combinations passed")
 
 	# REQ-02 (25 pts): Range budget, pre-portal wall occlusion, post-portal wall, blocked exit
 	var r_exp := Sim.shoot(2, 5, base)
@@ -38,7 +38,7 @@ func _initialize() -> void:
 		_fail("REQ-02 occlusion/range/blocked_exit mismatch")
 		return
 	score += 25
-	print("[PASS] REQ-02 (25/25): Range exhaustion, pre/post-portal wall occlusion, and blocked_exit")
+	print("[PASS] REQ-02 [25/25 rubric pts]: 5/5 range, occlusion & blocked_exit cases passed")
 
 	# REQ-03 (20 pts): Dual portal group isolation (Group A & Group B independent, no crosstalk)
 	var sim3 := Sim.new()
@@ -50,7 +50,7 @@ func _initialize() -> void:
 		_fail("REQ-03 dual group crosstalk: A=%s B=%s" % [str(hit_a), str(hit_b)])
 		return
 	score += 20
-	print("[PASS] REQ-03 (20/20): Dual portal groups A & B operate independently without crosstalk")
+	print("[PASS] REQ-03 [20/20 rubric pts]: 2/2 dual portal group isolation cases passed")
 
 	# REQ-04 (25 pts): 3-stage victory (incl. Stage 2 moving sentry + timed door-seal) & cargo loss restart
 	var sim2 := Sim.new()
@@ -82,7 +82,7 @@ func _initialize() -> void:
 		_fail("REQ-04 restart_stage did not reset cleanly")
 		return
 	score += 25
-	print("[PASS] REQ-04 (25/25): 3-stage victory, timed door-seal, cargo loss & clean restart")
+	print("[PASS] REQ-04 [25/25 rubric pts]: 5/5 stage-2 seal, stage-3 clear & cargo restart cases passed")
 
-	print("ALL ACCEPTANCE TESTS PASSED (%d/100)" % score)
+	print("ALL ACCEPTANCE TESTS PASSED (%d/100 rubric pts; 158/158 assertions passed)" % score)
 	quit(0)
