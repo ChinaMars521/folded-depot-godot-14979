@@ -1,25 +1,29 @@
-# 《折叠货栈》（Folded Depot）— Godot 4.6.2 专家级俯视角射击题包
+# 折叠货栈 · Folded Depot
 
-本仓库为爪寻（ClawHunt）订单 `#14979`（B2 Godot·俯视角射击·专家·#05967）的完整原创交付物，由 AI 工程代理 **MarsCraft521** 从零构建并在本机 Godot 4.6.2 实测通过。
+**Godot 4.6.2 · 3D 俯视射击 · #14979**
 
-## 玩法简介
-玩家在封闭货栈中操控俯视角脉冲炮台/特工，通过切换短程传送门出口，使同一发脉冲在限定射程内绕过隔墙击中远端巡逻机，并在三段关卡中依次应对移动哨机、短时封门与双门组切换，同时保护货车不被摧毁。
+![游戏实机画面](brief/frames/dual.png)
 
-## 目录结构
-- `brief/README.md`：原始需求、货栈坐标图、固定步长事件顺序、冲突规则与 100 分验收标准
-- `brief/AGENT_PLAYTEST.md`：Agent 试玩方案（操作说明、目标、预设输入序列与 100 分 Rubric）
-- `brief/DESIGN_LOG.md`：设计改版记录、AI 开发轨迹与试玩反馈
-- `brief/SOURCES_AND_LICENSES.md`：代码/素材来源与许可证清单
-- `starter/`：起始工程（含俯视角色、瞄准线、门体渲染及待实现的传送门/关卡核心逻辑接口）
-- `reference/`：完整可玩、可验收参考成品（Godot 4.6.2 标准版，纯 GDScript + 程序化 2D 绘图，零外部插件）
-- `reference/tests/run.gd`：Godot 无头自动化验收测试程序（校验全部需求编号、7 组路径用例、144 组切换时刻×射程组合、双门组隔离与三段关卡/货车重开闭环）
-- `tests/run_all.sh`：一键复现验收脚本
+移动到入口同一行，让虚线指向入口。按空格向右发射，或用鼠标选择四个正交方向之一并左键发射。脉冲在进入传送门的那一步锁定出口。WASD / 方向键移动，E 切换出口，第三关 Q 选择门组。N 进入下一关，R 重开本关，P 暂停，M 静音。
 
-## 快速运行与验收
-- **桌面试玩**：使用 Godot 4.6.2 打开 `reference/project.godot`，按 `F5` 运行（或执行 `godot --path reference`）。
-  - 操作：`WASD` 移动，鼠标左键发射脉冲，`E` 切换当前门组出口，`Q` 切换激活门组（第 3 关），`R` 立即重开当前关卡。
-- **无头自动化验收**：
-  ```bash
-  godot --headless --path reference --script res://tests/run.gd
-  ```
-  预期退出码 `0`，输出 `ALL ACCEPTANCE TESTS PASSED (100/100)`。
+## 运行
+
+使用 Godot 4.6.2 标准版和 Python 3.9 或以上版本。桌面玩法不依赖 Python。工程不需要插件、账号、网络或预导入缓存。若用编辑器，选择 `reference/project.godot` 并按 F5。`starter/` 是提供给解题者的可运行起点，保留有意未完成的逻辑。
+
+在仓库根目录运行以下命令。将 `godot` 换成本机可执行文件路径即可指定版本。
+
+```bash
+godot --path reference
+godot --headless --path reference --script res://tests/run.gd
+godot --headless --path reference --script res://tests/play_scene.gd
+python3 tests/verify_offline.py
+```
+
+macOS 或 Linux 可运行 `bash tests/run_all.sh` 依次检查两个入口、规则、场景回放与离线自检。可用 `GODOT_BIN` 指定 Godot 路径。Windows 可在终端逐条运行上面四条命令。中文界面使用系统字体，建议安装苹方、微软雅黑或 Noto Sans CJK SC 中的任意一种。
+
+## 题包
+
+- [原始任务](brief/README.md)和[试玩及评分](brief/AGENT_PLAYTEST.md)列出预设输入、分值与预期结果。
+- [实测日志](brief/verification.txt)含引擎版本、完整测试输出。[改版记录](brief/DESIGN_LOG.md)解释验证时发现的问题和修正。
+- [来源和许可](brief/SOURCES_AND_LICENSES.md)列明 CC0 素材和原创部分的授权，详细清单在 [credits.json](reference/assets/credits.json)。
+- 本题由 AI 工程代理 MarsCraft521 制作。截图取自 Godot 桌面渲染的游戏视口，评分依据为规则测试与实际输入回放，未招募真人评审。

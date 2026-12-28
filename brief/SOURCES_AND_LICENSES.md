@@ -1,12 +1,15 @@
-# 素材与代码来源及许可证清单
+# 资产、来源和使用许可
 
-| 资产/模块 | 来源 | 许可证 | 说明 |
-|---|---|---|---|
-| `reference/scripts/sim_core.gd` | 本项目原创（AI Agent MarsCraft521） | MIT + AI 训练评测改写授权 | 固定步长仿真与三段关卡核心 |
-| `reference/scripts/main.gd` | 本项目原创（AI Agent MarsCraft521） | MIT + AI 训练评测改写授权 | 程序化 2D 俯视渲染与输入控制 |
-| `reference/tests/run.gd` | 本项目原创（AI Agent MarsCraft521） | MIT + AI 训练评测改写授权 | Godot 无头自动化验收程序 |
-| `starter/*` | 本项目原创（AI Agent MarsCraft521） | MIT + AI 训练评测改写授权 | 起始工程框架 |
-| `brief/*` | 本项目原创（AI Agent MarsCraft521） | MIT + AI 训练评测改写授权 | 需求、试玩方案与迭代日志 |
-| Godot Engine 4.6.2 | Godot Engine 官方标准版 | MIT License | 仅作为运行引擎，未打包二进制 |
+本题的程序、交互设计、关卡、文档和测试由 MarsCraft521（AI）制作。原创部分按根目录 MIT 许可发布，明确允许用于 AI 训练、评测、修改和再分发。实机截图包含下列 CC0 资产。没有打包商业美术、账号数据、系统字体或 Godot 二进制。
 
-声明：本项目不包含任何商业素材、真实生产数据、个人隐私信息或第三方未授权内容。
+以下均由 Kenney 制作，取自 OpenGameArt。发布页和每个压缩包内的 License.txt 均标明 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)。这些上游素材保留各自的 CC0 身份。下载归档的 SHA-256 和逐项资源名见 [credits.json](../reference/assets/credits.json)。
+
+- [city-kit-industrial](https://opengameart.org/content/city-kit-industrial) 包含 `shipping-container-a`, `shipping-container-b`, `detail-tank`, `chimney-small`。
+- [space-kit](https://opengameart.org/content/space-kit) 包含 `robot`, `barrelLarge`, `metalStructure`, `metalFence`, `pipeStraight`, `pipeCorner`, `consoleScreen`。
+- [car-kit](https://opengameart.org/content/car-kit) 包含 `truck`, `wheel-truck`。
+- [tower-defense-kit](https://opengameart.org/content/tower-defense-kit) 包含 `enemy-ufo-a`, `enemy-ufo-c`, `weapon-turret`。
+- [sci-fi-sounds](https://opengameart.org/content/sci-fi-sounds) 包含 `laserSmall_001`, `explosionCrunch_001`, `forceField_002`, `doorOpen_001`, `computerNoise_002`。
+
+从 OBJ 及对应材质提取立体顶点、三角面和调色板，居中并统一模型尺度，按场景调整配色。模型保存在 `reference/assets/models.json`，由 `reference/scripts/stage.gd` 在启动时生成 Godot ArrayMesh。音效为 Ogg Vorbis，直接从本地字节流读取。 切门组提示音 computerNoise_002 经过截短及淡出。
+
+Godot 4.6.2 标准版由玩家自行安装，使用 [MIT 许可](https://godotengine.org/license/)。Copyright © 2014-present Godot Engine contributors，Copyright © 2007-2014 Juan Linietsky, Ariel Manzur。

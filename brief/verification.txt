@@ -1,0 +1,17 @@
+4.6.2.stable.official.71f334935
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+CLEAN BOOT PASSED starter
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+CLEAN BOOT PASSED reference
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+
+[PASS] REQ-01 [30/30 rubric pts]: 2/2 core routing + 144/144 (tick, budget) combinations passed
+[PASS] REQ-02 [25/25 rubric pts]: 5/5 range, occlusion & blocked_exit cases passed
+[PASS] REQ-03 [20/20 rubric pts]: 2/2 dual portal group isolation cases passed
+[PASS] REQ-04 [25/25 rubric pts]: 5/5 stage-2 seal, stage-3 clear & cargo restart cases passed
+ALL ACCEPTANCE TESTS PASSED (100/100 rubric pts; 158/158 assertions passed)
+Godot Engine v4.6.2.stable.official.71f334935 - https://godotengine.org
+
+SCENE PASSED: mouse, in-flight switch + lock, seal + moving sentry, pause, cargo loss + restart, 3 stages
+OFFLINE VERIFIER PASSED: 14/14 required files + 7/7 routing cases + 144/144 (tick, budget) combinations
+ASSETS PASSED: 16 meshes, 5 clips, 24 verified files

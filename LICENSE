@@ -32,3 +32,6 @@ no credentials, and no unlicensed third-party or commercial assets.
 Engine Attribution:
 Built for Godot Engine 4.6.2 (MIT License, Copyright (c) 2014-present Godot
 Engine contributors; Copyright (c) 2007-2014 Juan Linietsky, Ariel Manzur).
+
+Third-party asset notice
+Kenney models and audio are CC0 1.0. See brief/SOURCES_AND_LICENSES.md and reference/assets/credits.json for exact sources and modifications.

@@ -14,6 +14,9 @@ var active_group: String = "A"
 var group_channels: Dictionary = {"A": false, "B": false}
 var tick_counter: int = 0
 var enemies: Array = []
+var under_attack := false
+const RAID_PERIOD := 12
+const EXITS := {"A0": Vector2i(5,0), "A1": Vector2i(3,4), "B0": Vector2i(6,1), "B1": Vector2i(4,5)}
 
 func _init() -> void:
 	load_stage(1)
@@ -26,6 +29,7 @@ func load_stage(s: int) -> void:
 	active_group = "A"
 	group_channels = {"A": false, "B": false}
 	tick_counter = 0
+	under_attack = false
 	if stage == 1:
 		enemies = [
 			{"id": "north", "pos": Vector2i(5, 2), "alive": true, "patrol": []},
@@ -61,7 +65,11 @@ func damage_cargo(amount: int = 1) -> void:
 		game_over = true
 
 func advance_world_tick() -> void:
+	if game_over or stage_cleared:
+		return
 	tick_counter += 1
+	if stage == 3 and under_attack and tick_counter % RAID_PERIOD == 0:
+		damage_cargo()
 	for e in enemies:
 		if e["alive"] and e["patrol"].size() > 0:
 			var p: Array = e["patrol"]
@@ -99,48 +107,54 @@ static func shoot(switch_tick: int, budget: int, walls: Array, aim: Vector2i = V
 			return ["south", tick, portal]
 	return ["expired", budget, portal]
 
+func walls_for_stage() -> Array:
+	var walls := [Vector2i(3,1), Vector2i(2,0), Vector2i(2,4), Vector2i(2,5), Vector2i(3,3)]
+	if stage != 2:
+		walls.append(Vector2i(2,2))
+	return walls
+
+func projectile(origin: Vector2i, aim: Vector2i, budget: int) -> Dictionary:
+	return {"pos":origin, "direction":aim, "budget":budget, "steps":0, "portal":"", "jump":false}
+
+# Shared by live projectiles, the non-destructive sight and the deterministic replay.
+func advance_shot(p: Dictionary, walls: Array, channels: Dictionary, apply_hits := true) -> String:
+	p.jump = false
+	if p.steps >= p.budget:
+		return "expired"
+	p.steps += 1
+	p.pos += p.direction
+	if p.pos in walls:
+		return "wall"
+	var group := ""
+	if p.pos == Vector2i(2,1):
+		group = "A"
+	elif p.pos == Vector2i(2,3) and stage == 3:
+		group = "B"
+	if group != "":
+		p.jump = true
+		p.portal = group + str(int(channels[group]))
+		p.pos = EXITS[p.portal]
+		p.direction = Vector2i.RIGHT if channels[group] else Vector2i.DOWN
+		if p.pos in walls or (p.portal == "A1" and is_stage2_exit_sealed(tick_counter)):
+			return "blocked_exit"
+	for e in enemies:
+		if e.alive and e.pos == p.pos:
+			if apply_hits:
+				e.alive = false
+				stage_cleared = _all_enemies_cleared()
+			return e.id
+	return "expired" if p.steps == p.budget else ""
+
 func fire_dual_group_shot(origin: Vector2i, aim: Vector2i, budget: int, walls: Array, switch_group: String = "", switch_tick: int = -1) -> Array:
-	var pos := origin
-	var direction := aim
+	var p := projectile(origin,aim,budget)
 	var local_channels := group_channels.duplicate()
-	var used_portal := ""
-	for tick in range(1, budget + 1):
+	for tick in range(1,budget+1):
 		if tick == switch_tick and switch_group in local_channels:
-			local_channels[switch_group] = not bool(local_channels[switch_group])
-		pos += direction
-		if pos in walls:
-			return ["wall", tick, used_portal]
-		# Group A portal at (2,1)
-		if pos == Vector2i(2, 1):
-			var ch_a := bool(local_channels["A"])
-			used_portal = "A1" if ch_a else "A0"
-			if ch_a:
-				pos = Vector2i(3, 4)
-				direction = Vector2i.RIGHT
-			else:
-				pos = Vector2i(5, 0)
-				direction = Vector2i.DOWN
-			if pos in walls or (stage == 2 and ch_a and is_stage2_exit_sealed(tick_counter)):
-				return ["blocked_exit", tick, used_portal]
-		# Group B portal at (2,3) - completely independent from Group A
-		elif pos == Vector2i(2, 3):
-			var ch_b := bool(local_channels["B"])
-			used_portal = "B1" if ch_b else "B0"
-			if ch_b:
-				pos = Vector2i(4, 5)
-				direction = Vector2i.RIGHT
-			else:
-				pos = Vector2i(6, 1)
-				direction = Vector2i.DOWN
-			if pos in walls:
-				return ["blocked_exit", tick, used_portal]
-		for e in enemies:
-			if e["alive"] and e["pos"] == pos:
-				e["alive"] = false
-				if _all_enemies_cleared():
-					stage_cleared = true
-				return [e["id"], tick, used_portal]
-	return ["expired", budget, used_portal]
+			local_channels[switch_group] = not local_channels[switch_group]
+		var result := advance_shot(p,walls,local_channels)
+		if result != "":
+			return [result,p.steps,p.portal]
+	return ["expired",budget,p.portal]
 
 func _all_enemies_cleared() -> bool:
 	for e in enemies:

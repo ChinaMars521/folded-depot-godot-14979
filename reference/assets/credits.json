@@ -1,0 +1,68 @@
+[
+  {
+    "pack": "city-kit-industrial",
+    "author": "Kenney",
+    "url": "https://opengameart.org/content/city-kit-industrial",
+    "license": "CC0-1.0",
+    "archive_sha256": "5b381164e5760f3830a2dbee43b972deee38b2a695d091b56e238ab2910c96d2",
+    "items": [
+      "shipping-container-a",
+      "shipping-container-b",
+      "detail-tank",
+      "chimney-small"
+    ]
+  },
+  {
+    "pack": "space-kit",
+    "author": "Kenney",
+    "url": "https://opengameart.org/content/space-kit",
+    "license": "CC0-1.0",
+    "archive_sha256": "9b96df4925fffb1b460d6479766fb977b604d391a7d7f4f074beab1cc9104512",
+    "items": [
+      "robot",
+      "barrelLarge",
+      "metalStructure",
+      "metalFence",
+      "pipeStraight",
+      "pipeCorner",
+      "consoleScreen"
+    ]
+  },
+  {
+    "pack": "car-kit",
+    "author": "Kenney",
+    "url": "https://opengameart.org/content/car-kit",
+    "license": "CC0-1.0",
+    "archive_sha256": "fac7dacac5c7874348cf19729af3ef205f3d366493edaf0a827d93f4fdf3d0c4",
+    "items": [
+      "truck",
+      "wheel-truck"
+    ]
+  },
+  {
+    "pack": "tower-defense-kit",
+    "author": "Kenney",
+    "url": "https://opengameart.org/content/tower-defense-kit",
+    "license": "CC0-1.0",
+    "archive_sha256": "d4c887680b709218315e4e1c17ae18c160635dcdfc4199763eeba97c02c77f00",
+    "items": [
+      "enemy-ufo-a",
+      "enemy-ufo-c",
+      "weapon-turret"
+    ]
+  },
+  {
+    "pack": "sci-fi-sounds",
+    "author": "Kenney",
+    "url": "https://opengameart.org/content/sci-fi-sounds",
+    "license": "CC0-1.0",
+    "archive_sha256": "119340f351a5098ad814f78719438c0da355a9ce8a4c8a3af6a8d48aa3d49e04",
+    "items": [
+      "laserSmall_001",
+      "explosionCrunch_001",
+      "forceField_002",
+      "doorOpen_001",
+      "computerNoise_002"
+    ]
+  }
+]

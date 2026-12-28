@@ -54,3 +54,25 @@ for t in range(1, 13):
         assert r[0] == (dest if b >= first else "expired") and r[1] == min(first, b)
 
 print("OFFLINE VERIFIER PASSED: 14/14 required files + 7/7 routing cases + 144/144 (tick, budget) combinations")
+
+# Package integrity is checked separately from the simulation reference cases.
+import json
+import hashlib
+if not __debug__:
+    raise SystemExit("Run without -O to enable assertions")
+assets = root / "reference/assets"
+models = json.loads((assets / "models.json").read_text())
+sources = json.loads((assets / "credits.json").read_text())
+expected = {item for source in sources for item in source["items"]}
+assert all(source["license"] == "CC0-1.0" for source in sources)
+sounds = {p.stem for p in assets.glob("*.ogg")}
+assert expected == set(models) | sounds and len(sounds) == 5
+for name, model in models.items():
+    assert model["p"] and len(model["p"]) % 3 == 0
+    assert model["f"] and len(model["f"]) % 4 == 0
+    for i, val in enumerate(model["f"]):
+        assert 0 <= val < (len(model["c"]) if i%4 == 3 else len(model["p"])//3), name
+manifest = json.loads((root / "tests/files.json").read_text())
+for rel, digest in manifest.items():
+    assert hashlib.sha256((root / rel).read_bytes()).hexdigest() == digest, rel
+print(f"ASSETS PASSED: {len(models)} meshes, {len(sounds)} clips, {len(manifest)} verified files")
